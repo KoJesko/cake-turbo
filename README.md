@@ -25,6 +25,18 @@ How it differs from stock cake-autorate:
 | `fibre-throughput` | same as `throughput`, but half the allowance (13.75 ms, `FIBRE_LOW_EXTRA_MS`) and loaded ping capped at 20 ms (`FIBRE_MAX_PING_MS`); reacts at 35% of the budget | plan rate (if overprovisioned) | RTT nearing that budget, or loss |
 | `extra` | ping ignored; runs at the ceiling when busy | plan rate (if overprovisioned) | probe loss only (ISP buffer overflowing) |
 
+### Which one to pick
+
+- `throughput`: most homes, as long as the line stays at or above the plan rate.
+- `balanced`: lines that sometimes drop below plan, such as cable at peak hours. The other
+  profiles can't shape an overprovisioned direction below plan, so ping climbs until the
+  line recovers.
+- `fibre-throughput`: low-ping fibre, especially with online games or calls.
+- `extra`: bulk downloads, backups and torrents, when nobody cares about ping. It isn't a
+  better `throughput`, and streaming doesn't need it: a few 4K streams won't fill a fast line.
+
+### Tuning
+
 The `throughput` budget is set by `THROUGHPUT_LOW_PING_MS`, `THROUGHPUT_LOW_EXTRA_MS`,
 `THROUGHPUT_MAX_PING_MS` and `THROUGHPUT_PCT`; it reacts at 55% of the budget so the
 overshoot after a cut stays inside it. Where the cap leaves less room than
